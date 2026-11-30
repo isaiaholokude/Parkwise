@@ -4,6 +4,8 @@
 const express = require('express');
 const path = require('path');
 const logger = require('morgan');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
 
 const indexRouter = require('./routes/index');
 const vehicleRouter = require('./routes/vehicles');
@@ -14,8 +16,16 @@ const app = express();
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
+// security
+app.use(helmet({
+  // allow plain http while running on localhost
+  contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } }
+}));
+// limit each IP to 300 requests every 15 minutes
+app.use(rateLimit({ windowMs: 15 * 60 * 1000, limit: 300 }));
+
 app.use(logger('dev'));
-app.use(express.urlencoded({ extended: false })); // read form data
+app.use(express.urlencoded({ extended: false, limit: '10kb' })); // read form data
 app.use(express.static(path.join(__dirname, 'public')));
 
 // bootstrap is installed with npm, so serve its files from node_modules
