@@ -1,0 +1,10 @@
+<!-- error.ejs - used for 404 and other errors -->
+<%- include('partials/header') %>
+
+<div class="container py-5 text-center">
+  <h1 class="error-title"><%= title %></h1>
+  <p class="text-secondary"><%= message %></p>
+  <a href="/vehicles" class="btn btn-warning">Back to Directory</a>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,57 @@
+<!-- index.ejs - home / splash page -->
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <p class="yellow small fw-bold text-uppercase">Levels P1 - P4 &middot; Open 24/7</p>
+        <h1 class="hero-title">Every spot.<br>Every vehicle.<br><span class="yellow">One directory.</span></h1>
+        <p class="lead hero-text">Keep track of which vehicles are parked in the garage, where they are, and what permit they have.</p>
+        <a href="/vehicles" class="btn btn-warning btn-lg me-2">View Directory</a>
+        <a href="/vehicles/add" class="btn btn-outline-light btn-lg">Check In a Vehicle</a>
+      </div>
+
+      <!-- shows how many spots are open -->
+      <div class="col-lg-5">
+        <div class="sign-box">
+          <p class="text-uppercase text-secondary small mb-0">Spots Available</p>
+          <div class="big-number"><%= open %></div>
+          <p class="text-secondary">out of <%= total %></p>
+          <div class="progress" role="progressbar" aria-label="Garage full">
+            <div class="progress-bar bg-warning" style="width: <%= percent %>%"></div>
+          </div>
+          <p class="small text-secondary mt-2 mb-0"><%= parked %> spots in use (<%= percent %>% full)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card h-100 info-card"><div class="card-body">
+        <i class="bi bi-plus-circle"></i>
+        <h3>Check In</h3>
+        <p>Add a vehicle with its plate, owner, level and spot number.</p>
+      </div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 info-card"><div class="card-body">
+        <i class="bi bi-search"></i>
+        <h3>Search</h3>
+        <p>Find any vehicle by plate, owner or make, or filter by level.</p>
+      </div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 info-card"><div class="card-body">
+        <i class="bi bi-pencil-square"></i>
+        <h3>Update</h3>
+        <p>Move a vehicle, change its permit or check it out when it leaves.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
