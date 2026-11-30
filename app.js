@@ -1,10 +1,12 @@
 // app.js
 // Sets up express, the view engine, middleware and routes.
+// (The database login is NOT in this file, it is in .env)
 const express = require('express');
 const path = require('path');
 const logger = require('morgan');
 
 const indexRouter = require('./routes/index');
+const vehicleRouter = require('./routes/vehicles');
 
 const app = express();
 
@@ -28,6 +30,7 @@ app.use((req, res, next) => {
 
 // routes
 app.use('/', indexRouter);
+app.use('/vehicles', vehicleRouter);
 
 // 404 page
 app.use((req, res) => {

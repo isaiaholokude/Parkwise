@@ -1,0 +1,63 @@
+<!-- vehicles/list.ejs - shows every vehicle in the database -->
+<%- include('../partials/header') %>
+
+<div class="page-top">
+  <div class="container">
+    <h1>Vehicle Directory</h1>
+  </div>
+</div>
+
+<div class="container py-4">
+
+  <!-- how many spots are used on each level -->
+  <div class="row g-3 mb-4">
+    <% levels.forEach(function (l) { %>
+      <div class="col-6 col-md-3">
+        <div class="level-box">
+          <span class="level-name"><%= l %></span>
+          <span class="level-count"><%= counts[l] %> / 150</span>
+          <span class="small text-secondary">spots in use</span>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+  <% if (vehicles.length == 0) { %>
+    <p class="text-center text-secondary py-5">No vehicles yet.</p>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle vehicle-table">
+        <thead>
+          <tr>
+            <th>Plate</th>
+            <th>Spot</th>
+            <th>Vehicle</th>
+            <th>Owner</th>
+            <th>Permit</th>
+            <th>Status</th>
+            <th>Checked In</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% vehicles.forEach(function (v) { %>
+            <tr>
+              <td><span class="plate"><%= v.plateNumber %></span></td>
+              <td><span class="spot"><%= v.level %>-<%= v.spotNumber %></span></td>
+              <td><%= v.make %> <%= v.model %><br><small class="text-secondary"><%= v.color %></small></td>
+              <td><%= v.ownerName %></td>
+              <td><%= v.permitType %></td>
+              <td>
+                <% if (v.status == 'Parked') { %><span class="badge text-bg-success">Parked</span>
+                <% } else if (v.status == 'Reserved') { %><span class="badge text-bg-primary">Reserved</span>
+                <% } else { %><span class="badge text-bg-secondary">Checked Out</span><% } %>
+              </td>
+              <td><small><%= v.checkIn.toLocaleDateString('en-CA') %></small></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

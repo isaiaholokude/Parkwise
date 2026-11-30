@@ -1,14 +1,21 @@
 // controllers/index.js
 // Logic for the home (splash) page
+const Vehicle = require('../models/vehicle');
+
 const TOTAL_SPOTS = 600; // 4 levels x 150 spots
 
-module.exports.displayHomePage = (req, res) => {
-  // no database yet, so everything is open for now
-  res.render('index', {
-    title: 'Home',
-    parked: 0,
-    open: TOTAL_SPOTS,
-    total: TOTAL_SPOTS,
-    percent: 0
-  });
+module.exports.displayHomePage = async (req, res, next) => {
+  try {
+    // count every vehicle that is still in the garage
+    const parked = await Vehicle.countDocuments({ status: { $ne: 'Checked Out' } });
+    res.render('index', {
+      title: 'Home',
+      parked: parked,
+      open: TOTAL_SPOTS - parked,
+      total: TOTAL_SPOTS,
+      percent: Math.round((parked / TOTAL_SPOTS) * 100)
+    });
+  } catch (err) {
+    next(err);
+  }
 };
