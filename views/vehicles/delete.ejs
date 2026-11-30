@@ -1,0 +1,24 @@
+<!-- vehicles/delete.ejs - delete confirmation page -->
+<%- include('../partials/header') %>
+
+<div class="container py-5">
+  <div class="form-box delete-box text-center mx-auto">
+    <i class="bi bi-exclamation-triangle-fill text-danger fs-1"></i>
+    <h2 class="mt-2">Are you sure?</h2>
+    <p>You are about to delete this vehicle. <strong>This cannot be undone.</strong></p>
+
+    <p class="my-4">
+      <span class="plate fs-4"><%= vehicle.plateNumber %></span>
+      <span class="spot fs-5 ms-2"><%= vehicle.level %>-<%= vehicle.spotNumber %></span>
+    </p>
+    <p class="text-secondary"><%= vehicle.make %> <%= vehicle.model %> &middot; <%= vehicle.ownerName %></p>
+
+    <!-- the delete only happens when this form is submitted -->
+    <form action="/vehicles/delete/<%= vehicle._id %>" method="POST">
+      <a href="/vehicles" class="btn btn-outline-secondary">No, go back</a>
+      <button type="submit" class="btn btn-danger">Yes, delete it</button>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

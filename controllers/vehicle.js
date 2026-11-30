@@ -11,7 +11,8 @@ const statuses = ['Parked', 'Reserved', 'Checked Out'];
 // messages shown at the top of the list after an action
 const messages = {
   added: 'Vehicle checked in successfully.',
-  updated: 'Vehicle updated successfully.'
+  updated: 'Vehicle updated successfully.',
+  deleted: 'Vehicle deleted successfully.'
 };
 
 // only take the fields we actually want from the form
@@ -142,6 +143,31 @@ module.exports.processEditPage = async (req, res, next) => {
     }
     await vehicle.save();
     res.redirect('/vehicles?msg=updated');
+  } catch (err) {
+    next(err);
+  }
+};
+
+/* ---------- DELETE ---------- */
+
+// GET /vehicles/delete/:id - ask the user to confirm
+module.exports.displayDeletePage = async (req, res, next) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return notFound(res);
+  try {
+    const vehicle = await Vehicle.findById(req.params.id);
+    if (!vehicle) return notFound(res);
+    res.render('vehicles/delete', { title: 'Delete Vehicle', vehicle });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// POST /vehicles/delete/:id - actually delete it
+module.exports.performDelete = async (req, res, next) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return notFound(res);
+  try {
+    await Vehicle.findByIdAndDelete(req.params.id);
+    res.redirect('/vehicles?msg=deleted');
   } catch (err) {
     next(err);
   }

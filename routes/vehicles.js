@@ -14,4 +14,8 @@ router.post('/add', vehicleController.processAddPage);
 router.get('/edit/:id', vehicleController.displayEditPage);
 router.post('/edit/:id', vehicleController.processEditPage);
 
+// Delete (first a confirmation page, then the POST does the delete)
+router.get('/delete/:id', vehicleController.displayDeletePage);
+router.post('/delete/:id', vehicleController.performDelete);
+
 module.exports = router;

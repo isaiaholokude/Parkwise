@@ -63,6 +63,7 @@
               <td><small><%= v.checkIn.toLocaleDateString('en-CA') %></small></td>
               <td class="text-nowrap">
                 <a href="/vehicles/edit/<%= v._id %>" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i> Edit</a>
+                <a href="/vehicles/delete/<%= v._id %>" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Delete</a>
               </td>
             </tr>
           <% }) %>
