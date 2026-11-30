@@ -1,5 +1,6 @@
 // controllers/vehicle.js
-// Logic for the vehicle pages
+// All the CRUD logic for vehicles
+const mongoose = require('mongoose');
 const Vehicle = require('../models/vehicle');
 
 // values for the dropdowns in the form
@@ -9,7 +10,8 @@ const statuses = ['Parked', 'Reserved', 'Checked Out'];
 
 // messages shown at the top of the list after an action
 const messages = {
-  added: 'Vehicle checked in successfully.'
+  added: 'Vehicle checked in successfully.',
+  updated: 'Vehicle updated successfully.'
 };
 
 // only take the fields we actually want from the form
@@ -38,9 +40,25 @@ function getErrors(err) {
   });
 }
 
+// checks if another vehicle is already using the same level + spot
+async function spotTaken(vehicle) {
+  if (vehicle.status === 'Checked Out') return false;
+  const other = await Vehicle.findOne({
+    _id: { $ne: vehicle._id },
+    level: vehicle.level,
+    spotNumber: vehicle.spotNumber,
+    status: { $ne: 'Checked Out' }
+  });
+  return other != null;
+}
+
 // shows the form again with the error messages
 function showForm(res, title, vehicle, errors) {
   res.render('vehicles/form', { title, vehicle, errors, levels, permits, statuses });
+}
+
+function notFound(res) {
+  res.status(404).render('error', { title: 'Not Found', message: 'That vehicle could not be found.' });
 }
 
 /* ---------- READ ---------- */
@@ -78,12 +96,53 @@ module.exports.displayAddPage = (req, res) => {
 module.exports.processAddPage = async (req, res, next) => {
   const vehicle = new Vehicle(getFormData(req.body));
   try {
+    await vehicle.validate();
+    if (await spotTaken(vehicle)) {
+      return showForm(res, 'Check In Vehicle', vehicle, ['Spot ' + vehicle.level + '-' + vehicle.spotNumber + ' is already taken.']);
+    }
     await vehicle.save();
     res.redirect('/vehicles?msg=added');
   } catch (err) {
     if (err.name === 'ValidationError') {
       return showForm(res, 'Check In Vehicle', req.body, getErrors(err));
     }
+    next(err);
+  }
+};
+
+/* ---------- UPDATE ---------- */
+
+// GET /vehicles/edit/:id - show the form filled in
+module.exports.displayEditPage = async (req, res, next) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return notFound(res);
+  try {
+    const vehicle = await Vehicle.findById(req.params.id);
+    if (!vehicle) return notFound(res);
+    showForm(res, 'Edit Vehicle', vehicle, []);
+  } catch (err) {
+    next(err);
+  }
+};
+
+// POST /vehicles/edit/:id - save the changes
+module.exports.processEditPage = async (req, res, next) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return notFound(res);
+  try {
+    const vehicle = await Vehicle.findById(req.params.id);
+    if (!vehicle) return notFound(res);
+
+    vehicle.set(getFormData(req.body));
+    try {
+      await vehicle.validate();
+    } catch (err) {
+      return showForm(res, 'Edit Vehicle', { ...req.body, _id: vehicle._id }, getErrors(err));
+    }
+    if (await spotTaken(vehicle)) {
+      return showForm(res, 'Edit Vehicle', vehicle, ['Spot ' + vehicle.level + '-' + vehicle.spotNumber + ' is already taken.']);
+    }
+    await vehicle.save();
+    res.redirect('/vehicles?msg=updated');
+  } catch (err) {
     next(err);
   }
 };

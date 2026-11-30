@@ -10,4 +10,8 @@ router.get('/', vehicleController.displayVehicleList);
 router.get('/add', vehicleController.displayAddPage);
 router.post('/add', vehicleController.processAddPage);
 
+// Update
+router.get('/edit/:id', vehicleController.displayEditPage);
+router.post('/edit/:id', vehicleController.processEditPage);
+
 module.exports = router;

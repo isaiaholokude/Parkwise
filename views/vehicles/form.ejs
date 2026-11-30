@@ -1,5 +1,11 @@
-<!-- vehicles/form.ejs - form to check in a new vehicle -->
+<!-- vehicles/form.ejs - used for both adding and editing a vehicle -->
 <%- include('../partials/header') %>
+
+<%
+  // if the vehicle has an id we are editing, otherwise adding
+  let editing = vehicle._id != null;
+  let action = editing ? '/vehicles/edit/' + vehicle._id : '/vehicles/add';
+%>
 
 <div class="page-top">
   <div class="container">
@@ -19,7 +25,7 @@
     </div>
   <% } %>
 
-  <form action="/vehicles/add" method="POST" class="form-box">
+  <form action="<%= action %>" method="POST" class="form-box">
     <div class="row g-3">
       <div class="col-md-4">
         <label for="plateNumber" class="form-label">Plate Number *</label>
@@ -83,7 +89,7 @@
     </div>
 
     <div class="mt-4">
-      <button type="submit" class="btn btn-warning">Check In</button>
+      <button type="submit" class="btn btn-warning"><%= editing ? 'Save Changes' : 'Check In' %></button>
       <a href="/vehicles" class="btn btn-outline-secondary">Cancel</a>
     </div>
   </form>
