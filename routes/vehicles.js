@@ -6,4 +6,8 @@ const vehicleController = require('../controllers/vehicle');
 // Read - list all vehicles
 router.get('/', vehicleController.displayVehicleList);
 
+// Create
+router.get('/add', vehicleController.displayAddPage);
+router.post('/add', vehicleController.processAddPage);
+
 module.exports = router;

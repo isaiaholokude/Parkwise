@@ -9,6 +9,14 @@
 
 <div class="container py-4">
 
+  <!-- success message after adding / editing / deleting -->
+  <% if (message) { %>
+    <div class="alert alert-success alert-dismissible fade show">
+      <%= message %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <% } %>
+
   <!-- how many spots are used on each level -->
   <div class="row g-3 mb-4">
     <% levels.forEach(function (l) { %>
@@ -23,7 +31,7 @@
   </div>
 
   <% if (vehicles.length == 0) { %>
-    <p class="text-center text-secondary py-5">No vehicles yet.</p>
+    <p class="text-center text-secondary py-5">No vehicles found. <a href="/vehicles/add">Check one in</a>.</p>
   <% } else { %>
     <div class="table-responsive">
       <table class="table table-hover align-middle vehicle-table">
