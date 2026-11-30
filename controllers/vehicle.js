@@ -1,5 +1,5 @@
 // controllers/vehicle.js
-// All the CRUD logic for vehicles
+// All the CRUD logic for vehicles (list, add, edit, delete)
 const mongoose = require('mongoose');
 const Vehicle = require('../models/vehicle');
 
@@ -64,10 +64,25 @@ function notFound(res) {
 
 /* ---------- READ ---------- */
 
-// GET /vehicles - list of all vehicles
+// GET /vehicles - list of all vehicles (with search and level filter)
 module.exports.displayVehicleList = async (req, res, next) => {
   try {
-    const vehicles = await Vehicle.find().sort({ level: 1, spotNumber: 1 });
+    const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
+    const level = levels.includes(req.query.level) ? req.query.level : '';
+
+    const filter = {};
+    if (search) {
+      // escape special characters so the search is treated as normal text
+      const safe = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      filter.$or = [
+        { plateNumber: new RegExp(safe, 'i') },
+        { ownerName: new RegExp(safe, 'i') },
+        { make: new RegExp(safe, 'i') }
+      ];
+    }
+    if (level) filter.level = level;
+
+    const vehicles = await Vehicle.find(filter).sort({ level: 1, spotNumber: 1 });
 
     // count how many spots are used on each level
     const inGarage = await Vehicle.find({ status: { $ne: 'Checked Out' } });
@@ -78,6 +93,8 @@ module.exports.displayVehicleList = async (req, res, next) => {
       title: 'Vehicle Directory',
       vehicles,
       counts,
+      search,
+      level,
       levels,
       message: messages[req.query.msg]
     });
