@@ -7,8 +7,10 @@ const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const GitHubStrategy = require('passport-github2').Strategy;
 const User = require('../models/user');
 
-// the address of the site (localhost or the deployed site), used for the callback URLs
-const BASE_URL = process.env.BASE_URL || 'http://localhost:3000';
+// The callback URLs. If BASE_URL is empty, the URL is relative (just "/auth/.../callback")
+// and Passport adds the site's own address from the request, so it works on localhost
+// and on Render without changing anything. (trailing "/" removed so we don't get "//auth")
+const BASE_URL = (process.env.BASE_URL || '').trim().replace(/\/+$/, '');
 
 // finds the user in the database, or adds them the first time they log in
 async function findOrCreateUser(provider, profile, done) {

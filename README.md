@@ -65,7 +65,6 @@ I wrote my own CSS in `public/css/style.css` on top of Bootstrap 5. I kept it si
    PORT=3000
    MONGO_URI=mongodb+srv://USERNAME:PASSWORD@cluster0.xxxxx.mongodb.net/parkwise?retryWrites=true&w=majority
    SESSION_SECRET=any-long-random-string
-   BASE_URL=http://localhost:3000
    GOOGLE_CLIENT_ID=...
    GOOGLE_CLIENT_SECRET=...
    GITHUB_CLIENT_ID=...
@@ -102,7 +101,7 @@ I wrote my own CSS in `public/css/style.css` on top of Bootstrap 5. I kept it si
 - **Website:** Render (Web Service connected to this GitHub repo).
   - Build command: `npm install`
   - Start command: `npm start`
-  - Environment variables: the same ones as `.env`, plus `NODE_ENV=production` and `BASE_URL=https://YOUR-APP-NAME.onrender.com`
+  - Environment variables: the same ones as `.env`, plus `NODE_ENV=production`. (`BASE_URL` can be left out - the app works out its own address for the login callbacks.)
 
 ## Routes
 
