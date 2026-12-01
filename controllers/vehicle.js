@@ -1,4 +1,5 @@
 // controllers/vehicle.js
+// Isaiah Olokude - 101021696 - INFR3120 Assignment 3
 // All the CRUD logic for vehicles (list, add, edit, delete)
 const mongoose = require('mongoose');
 const Vehicle = require('../models/vehicle');
@@ -12,7 +13,9 @@ const statuses = ['Parked', 'Reserved', 'Checked Out'];
 const messages = {
   added: 'Vehicle checked in successfully.',
   updated: 'Vehicle updated successfully.',
-  deleted: 'Vehicle deleted successfully.'
+  deleted: 'Vehicle deleted successfully.',
+  login: 'You are now logged in.',
+  logout: 'You have been logged out.'
 };
 
 // only take the fields we actually want from the form

@@ -1,4 +1,5 @@
 // config/db.js
+// Isaiah Olokude - 101021696 - INFR3120 Assignment 3
 // Connects to MongoDB Atlas using the connection string from the .env file,
 // so the username and password are never written in the code.
 const mongoose = require('mongoose');

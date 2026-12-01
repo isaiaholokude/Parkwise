@@ -1,4 +1,5 @@
 // models/vehicle.js
+// Isaiah Olokude - 101021696 - INFR3120 Assignment 3
 // Schema for a vehicle parked in the garage (saved in the "vehicles" collection)
 const mongoose = require('mongoose');
 

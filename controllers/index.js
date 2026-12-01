@@ -1,4 +1,5 @@
 // controllers/index.js
+// Isaiah Olokude - 101021696 - INFR3120 Assignment 3
 // Logic for the home (splash) page
 const Vehicle = require('../models/vehicle');
 

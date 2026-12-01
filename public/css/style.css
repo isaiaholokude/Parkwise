@@ -1,4 +1,5 @@
 /* style.css - my own styles for the site (on top of Bootstrap) */
+/* Isaiah Olokude - 101021696 - INFR3120 Assignment 3 */
 
 body {
   background-color: #eef0f3;
@@ -45,6 +46,10 @@ main {
 
 .level-box.selected {
   border: 2px solid #ffc107;
+}
+
+.login-box {
+  max-width: 420px;
 }
 
 footer {

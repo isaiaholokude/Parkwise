@@ -1,4 +1,5 @@
 // config/seed.js
+// Isaiah Olokude - 101021696 - INFR3120 Assignment 3
 // Adds some sample vehicles so the directory isn't empty.
 // Run with: npm run seed   (this deletes all existing vehicles first!)
 require('dotenv').config();

@@ -1,0 +1,34 @@
+<!-- login.ejs - log in with Google or GitHub -->
+<!-- Isaiah Olokude - 101021696 - INFR3120 Assignment 3 -->
+<%- include('partials/header') %>
+
+<div class="page-top">
+  <div class="container">
+    <h1>Log In</h1>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="form-box text-center mx-auto login-box">
+
+    <% if (message) { %>
+      <div class="alert alert-warning"><%= message %></div>
+    <% } %>
+
+    <p>Log in to check in, edit or delete vehicles. Anyone can view the directory without logging in.</p>
+
+    <% if (googleOn) { %>
+      <a href="/auth/google" class="btn btn-outline-dark w-100 mb-3"><i class="bi bi-google"></i> Log in with Google</a>
+    <% } %>
+    <% if (githubOn) { %>
+      <a href="/auth/github" class="btn btn-dark w-100 mb-3"><i class="bi bi-github"></i> Log in with GitHub</a>
+    <% } %>
+    <% if (!googleOn && !githubOn) { %>
+      <p class="text-danger">No login methods are set up yet. Add the Google / GitHub keys to the .env file.</p>
+    <% } %>
+
+    <a href="/vehicles" class="small">Back to the directory</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

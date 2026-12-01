@@ -1,4 +1,5 @@
 <!-- header.ejs - shared head and navbar, included at the top of every page -->
+<!-- Isaiah Olokude - 101021696 - INFR3120 Assignment 3 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,7 +27,17 @@
         <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link <%= page == '/' ? 'active' : '' %>" href="/"><i class="bi bi-house"></i> Home</a></li>
           <li class="nav-item"><a class="nav-link <%= page == '/vehicles' ? 'active' : '' %>" href="/vehicles"><i class="bi bi-list-ul"></i> Directory</a></li>
-          <li class="nav-item"><a class="nav-link <%= page == '/vehicles/add' ? 'active' : '' %>" href="/vehicles/add"><i class="bi bi-plus-circle"></i> Check In</a></li>
+          <% if (user) { %>
+            <li class="nav-item"><a class="nav-link <%= page == '/vehicles/add' ? 'active' : '' %>" href="/vehicles/add"><i class="bi bi-plus-circle"></i> Check In</a></li>
+            <li class="nav-item"><span class="nav-link text-white"><i class="bi bi-person-circle"></i> <%= user.displayName %></span></li>
+            <li class="nav-item">
+              <form action="/logout" method="POST">
+                <button type="submit" class="btn btn-sm btn-outline-light mt-1">Log Out</button>
+              </form>
+            </li>
+          <% } else { %>
+            <li class="nav-item"><a class="nav-link <%= page == '/login' ? 'active' : '' %>" href="/login"><i class="bi bi-box-arrow-in-right"></i> Log In</a></li>
+          <% } %>
         </ul>
       </div>
     </div>

@@ -1,4 +1,5 @@
 <!-- vehicles/list.ejs - shows every vehicle in the database -->
+<!-- Isaiah Olokude - 101021696 - INFR3120 Assignment 3 -->
 <%- include('../partials/header') %>
 
 <div class="page-top">
@@ -49,8 +50,13 @@
     </div>
   </form>
 
+  <!-- people who are not logged in can only view the list -->
+  <% if (!user) { %>
+    <p class="text-secondary"><i class="bi bi-lock"></i> <a href="/login">Log in</a> to add, edit or delete vehicles.</p>
+  <% } %>
+
   <% if (vehicles.length == 0) { %>
-    <p class="text-center text-secondary py-5">No vehicles found. <a href="/vehicles/add">Check one in</a>.</p>
+    <p class="text-center text-secondary py-5">No vehicles found.</p>
   <% } else { %>
     <div class="table-responsive">
       <table class="table table-hover align-middle vehicle-table">
@@ -63,7 +69,7 @@
             <th>Permit</th>
             <th>Status</th>
             <th>Checked In</th>
-            <th></th>
+            <% if (user) { %><th></th><% } %>
           </tr>
         </thead>
         <tbody>
@@ -80,10 +86,12 @@
                 <% } else { %><span class="badge text-bg-secondary">Checked Out</span><% } %>
               </td>
               <td><small><%= v.checkIn.toLocaleDateString('en-CA') %></small></td>
-              <td class="text-nowrap">
-                <a href="/vehicles/edit/<%= v._id %>" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i> Edit</a>
-                <a href="/vehicles/delete/<%= v._id %>" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Delete</a>
-              </td>
+              <% if (user) { %>
+                <td class="text-nowrap">
+                  <a href="/vehicles/edit/<%= v._id %>" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i> Edit</a>
+                  <a href="/vehicles/delete/<%= v._id %>" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Delete</a>
+                </td>
+              <% } %>
             </tr>
           <% }) %>
         </tbody>
